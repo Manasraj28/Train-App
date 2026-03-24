@@ -1,36 +1,37 @@
-import java.util.HashSet; // Importing HashSet class
-import java.util.Set;     // Importing Set interface
+import java.util.LinkedList; // Importing LinkedList class
 
-public class TrainIDManager {
+public class TrainSequenceManager {
     public static void main(String[] args) {
-        // 1. Create a HashSet to store unique Bogie IDs
-        // HashSet does not allow duplicate elements
-        Set<String> bogieIds = new HashSet<>();
+        // 1. Create a LinkedList to represent the physical train consist
+        LinkedList<String> trainConsist = new LinkedList<>();
 
-        System.out.println("--- UC3: Unique Bogie ID Tracking (HashSet) ---");
+        System.out.println("--- UC4: Train Consist Chaining (LinkedList) ---");
 
-        // 2. Adding unique Bogie IDs
-        bogieIds.add("B101");
-        bogieIds.add("B102");
-        bogieIds.add("B103");
+        // 2. Add initial bogies using addLast (standard coupling)
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC Chair");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard Coach");
 
-        // 3. Attempting to add duplicate IDs
-        // The system should ignore these according to Set rules
-        System.out.println("Attempting to add duplicate ID: B101...");
-        bogieIds.add("B101");
+        System.out.println("Initial Train Sequence: " + trainConsist);
 
-        System.out.println("Attempting to add duplicate ID: B102...");
-        bogieIds.add("B102");
+        // 3. Insert a Pantry Car at a specific position (Index 2)
+        // This simulates adding a bogie in the middle of the train
+        System.out.println("\nAction: Inserting 'Pantry Car' at position 2...");
+        trainConsist.add(2, "Pantry Car");
+        System.out.println("After Insertion: " + trainConsist);
 
-        // 4. Displaying the final set of IDs
-        System.out.println("\nFinal List of Unique Bogie IDs:");
-        System.out.println(bogieIds);
+        // 4. Remove the First and Last bogies
+        // Simulating detaching the Engine and the Guard Coach
+        System.out.println("\nAction: Detaching the Engine (First) and Guard Coach (Last)...");
+        trainConsist.removeFirst();
+        trainConsist.removeLast();
 
-        // 5. Verifying the count
-        System.out.println("Total Unique Bogies Registered: " + bogieIds.size());
+        // 5. Display the final ordered consist
+        System.out.println("Final Operational Consist: " + trainConsist);
+        System.out.println("Current Bogie Count: " + trainConsist.size());
 
-        // Note: You might notice the order is different from insertion.
-        // HashSet does not guarantee any specific order.
         System.out.println("------------------------------------------------");
     }
 }
