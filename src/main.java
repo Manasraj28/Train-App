@@ -1,44 +1,38 @@
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
-public class TrainConsistManager {
+public class TrainCapacityManager {
     public static void main(String[] args) {
-        // UC5: Using LinkedHashSet to maintain insertion order while ensuring uniqueness
-        Set<String> trainFormation = new LinkedHashSet<>();
+        // UC6: Using HashMap to map Bogie Names (String) to their Capacities (Integer)
+        Map<String, Integer> bogieCapacityMap = new HashMap<>();
 
-        System.out.println("--- Train Consist Management System (UC5) ---");
+        System.out.println("--- Train Consist Management System (UC6) ---");
+        System.out.println("Initializing Bogie Capacity Registry...\n");
 
-        // 1. Attaching bogies in a specific sequence
-        System.out.println("Attaching: Engine");
-        trainFormation.add("Engine");
+        // 1. Mapping bogies to their respective capacities using put()
+        // Format: put(Key, Value)
+        bogieCapacityMap.put("Sleeper", 72);
+        bogieCapacityMap.put("AC Chair Car", 56);
+        bogieCapacityMap.put("First Class", 24);
+        bogieCapacityMap.put("General", 90);
+        bogieCapacityMap.put("Cargo-Rectangular", 1000); // Capacity in quintals/kg
 
-        System.out.println("Attaching: Sleeper Bogie (S1)");
-        trainFormation.add("Sleeper Bogie (S1)");
-
-        System.out.println("Attaching: Cargo Bogie (C1)");
-        trainFormation.add("Cargo Bogie (C1)");
-
-        System.out.println("Attaching: Guard Van");
-        trainFormation.add("Guard Van");
-
-        // 2. Attempting to attach a duplicate bogie
-        // In a real yard, you can't have the same physical bogie in two places!
-        System.out.println("\nAttempting to attach duplicate: Sleeper Bogie (S1)...");
-        boolean isAdded = trainFormation.add("Sleeper Bogie (S1)");
-
-        if (!isAdded) {
-            System.out.println("ALARM: Duplicate attachment rejected! Bogie S1 is already in the consist.");
+        // 2. Demonstrating Fast Lookup
+        String searchBogie = "Sleeper";
+        if (bogieCapacityMap.containsKey(searchBogie)) {
+            System.out.println("Quick Lookup: The capacity of '" + searchBogie + "' is " + bogieCapacityMap.get(searchBogie) + " seats.");
         }
 
-        // 3. Displaying the final formation
-        System.out.println("\n--- Final Train Formation (Order Preserved) ---");
-        System.out.println(trainFormation);
+        // 3. Iterating through the Map using entrySet()
+        // This allows us to access both the Key and Value in a single loop
+        System.out.println("\n--- Full Bogie Capacity List ---");
+        System.out.printf("%-20s | %-10s\n", "Bogie Type", "Capacity");
+        System.out.println("------------------------------------------");
 
-        // Demonstrating iteration order
-        System.out.print("Physical Sequence: ");
-        for (String bogie : trainFormation) {
-            System.out.print("[" + bogie + "] <-> ");
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.printf("%-20s | %-10d\n", entry.getKey(), entry.getValue());
         }
-        System.out.println("END");
+
+        System.out.println("\nRegistry update complete. System ready for analytics.");
     }
 }
