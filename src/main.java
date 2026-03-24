@@ -1,37 +1,44 @@
-import java.util.LinkedList; // Importing LinkedList class
+import java.util.LinkedHashSet;
+import java.util.Set;
 
-public class TrainSequenceManager {
+public class TrainConsistManager {
     public static void main(String[] args) {
-        // 1. Create a LinkedList to represent the physical train consist
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // UC5: Using LinkedHashSet to maintain insertion order while ensuring uniqueness
+        Set<String> trainFormation = new LinkedHashSet<>();
 
-        System.out.println("--- UC4: Train Consist Chaining (LinkedList) ---");
+        System.out.println("--- Train Consist Management System (UC5) ---");
 
-        // 2. Add initial bogies using addLast (standard coupling)
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard Coach");
+        // 1. Attaching bogies in a specific sequence
+        System.out.println("Attaching: Engine");
+        trainFormation.add("Engine");
 
-        System.out.println("Initial Train Sequence: " + trainConsist);
+        System.out.println("Attaching: Sleeper Bogie (S1)");
+        trainFormation.add("Sleeper Bogie (S1)");
 
-        // 3. Insert a Pantry Car at a specific position (Index 2)
-        // This simulates adding a bogie in the middle of the train
-        System.out.println("\nAction: Inserting 'Pantry Car' at position 2...");
-        trainConsist.add(2, "Pantry Car");
-        System.out.println("After Insertion: " + trainConsist);
+        System.out.println("Attaching: Cargo Bogie (C1)");
+        trainFormation.add("Cargo Bogie (C1)");
 
-        // 4. Remove the First and Last bogies
-        // Simulating detaching the Engine and the Guard Coach
-        System.out.println("\nAction: Detaching the Engine (First) and Guard Coach (Last)...");
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
+        System.out.println("Attaching: Guard Van");
+        trainFormation.add("Guard Van");
 
-        // 5. Display the final ordered consist
-        System.out.println("Final Operational Consist: " + trainConsist);
-        System.out.println("Current Bogie Count: " + trainConsist.size());
+        // 2. Attempting to attach a duplicate bogie
+        // In a real yard, you can't have the same physical bogie in two places!
+        System.out.println("\nAttempting to attach duplicate: Sleeper Bogie (S1)...");
+        boolean isAdded = trainFormation.add("Sleeper Bogie (S1)");
 
-        System.out.println("------------------------------------------------");
+        if (!isAdded) {
+            System.out.println("ALARM: Duplicate attachment rejected! Bogie S1 is already in the consist.");
+        }
+
+        // 3. Displaying the final formation
+        System.out.println("\n--- Final Train Formation (Order Preserved) ---");
+        System.out.println(trainFormation);
+
+        // Demonstrating iteration order
+        System.out.print("Physical Sequence: ");
+        for (String bogie : trainFormation) {
+            System.out.print("[" + bogie + "] <-> ");
+        }
+        System.out.println("END");
     }
 }
