@@ -1,19 +1,38 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.ArrayList; // Importing ArrayList class
 
- class TrainApp {
-
+public class TrainConsistManager {
     public static void main(String[] args) {
+        // 1. Create an ArrayList to store passenger bogies
+        ArrayList<String> passengerBogies = new ArrayList<>();
 
-        // Step 1: Print welcome message
-        System.out.println("=== Train Consist Management App ===");
+        System.out.println("--- UC2: Train Consist Management (Passenger Bogies) ---");
 
-        // Step 2: Initialize an empty list to store bogies
-        List<String> trainConsist = new ArrayList<>();
+        // 2. Add Bogies (Create Operation)
+        // ArrayList maintains insertion order: Engine -> Sleeper -> AC Chair -> First Class
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
-        // Step 3: Display initial bogie count
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        System.out.println("Initial Train Consist: " + passengerBogies);
 
-        // Step 4: Program continues (future use cases will add bogies)
+        // 3. Check Existence (Read Operation)
+        String searchBogie = "Sleeper";
+        if (passengerBogies.contains(searchBogie)) {
+            System.out.println("Status: " + searchBogie + " is attached to the train.");
+        } else {
+            System.out.println("Status: " + searchBogie + " is NOT found in the consist.");
+        }
+
+        // 4. Remove a Bogie (Delete Operation)
+        // Let's simulate detaching the 'AC Chair' bogie
+        String removedBogie = "AC Chair";
+        passengerBogies.remove(removedBogie);
+        System.out.println("Action: Detaching " + removedBogie + "...");
+
+        // 5. Print Final State
+        System.out.println("Updated Train Consist: " + passengerBogies);
+        System.out.println("Total Bogies Attached: " + passengerBogies.size());
+
+        System.out.println("-------------------------------------------------------");
     }
 }
