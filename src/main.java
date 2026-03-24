@@ -1,38 +1,36 @@
-import java.util.ArrayList; // Importing ArrayList class
+import java.util.HashSet; // Importing HashSet class
+import java.util.Set;     // Importing Set interface
 
-public class TrainConsistManager {
+public class TrainIDManager {
     public static void main(String[] args) {
-        // 1. Create an ArrayList to store passenger bogies
-        ArrayList<String> passengerBogies = new ArrayList<>();
+        // 1. Create a HashSet to store unique Bogie IDs
+        // HashSet does not allow duplicate elements
+        Set<String> bogieIds = new HashSet<>();
 
-        System.out.println("--- UC2: Train Consist Management (Passenger Bogies) ---");
+        System.out.println("--- UC3: Unique Bogie ID Tracking (HashSet) ---");
 
-        // 2. Add Bogies (Create Operation)
-        // ArrayList maintains insertion order: Engine -> Sleeper -> AC Chair -> First Class
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        // 2. Adding unique Bogie IDs
+        bogieIds.add("B101");
+        bogieIds.add("B102");
+        bogieIds.add("B103");
 
-        System.out.println("Initial Train Consist: " + passengerBogies);
+        // 3. Attempting to add duplicate IDs
+        // The system should ignore these according to Set rules
+        System.out.println("Attempting to add duplicate ID: B101...");
+        bogieIds.add("B101");
 
-        // 3. Check Existence (Read Operation)
-        String searchBogie = "Sleeper";
-        if (passengerBogies.contains(searchBogie)) {
-            System.out.println("Status: " + searchBogie + " is attached to the train.");
-        } else {
-            System.out.println("Status: " + searchBogie + " is NOT found in the consist.");
-        }
+        System.out.println("Attempting to add duplicate ID: B102...");
+        bogieIds.add("B102");
 
-        // 4. Remove a Bogie (Delete Operation)
-        // Let's simulate detaching the 'AC Chair' bogie
-        String removedBogie = "AC Chair";
-        passengerBogies.remove(removedBogie);
-        System.out.println("Action: Detaching " + removedBogie + "...");
+        // 4. Displaying the final set of IDs
+        System.out.println("\nFinal List of Unique Bogie IDs:");
+        System.out.println(bogieIds);
 
-        // 5. Print Final State
-        System.out.println("Updated Train Consist: " + passengerBogies);
-        System.out.println("Total Bogies Attached: " + passengerBogies.size());
+        // 5. Verifying the count
+        System.out.println("Total Unique Bogies Registered: " + bogieIds.size());
 
-        System.out.println("-------------------------------------------------------");
+        // Note: You might notice the order is different from insertion.
+        // HashSet does not guarantee any specific order.
+        System.out.println("------------------------------------------------");
     }
 }
