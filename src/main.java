@@ -1,5 +1,4 @@
 import java.util.*;
-import java.util.stream.Collectors;
 
 class Bogie {
     private String name;
@@ -29,30 +28,24 @@ class Bogie {
 public class TrainConsistManagement {
     public static void main(String[] args) {
 
-        // Step 1: Create bogie list (reuse from UC7/UC8)
+        // Step 1: Create bogie list (reuse from previous UC)
         List<Bogie> bogieList = new ArrayList<>();
         bogieList.add(new Bogie("Sleeper", 72));
         bogieList.add(new Bogie("AC Chair", 56));
         bogieList.add(new Bogie("First Class", 24));
-        bogieList.add(new Bogie("Sleeper", 72)); // duplicate for grouping demo
 
-        // Step 2: Convert to stream and group by bogie type (name)
-        Map<String, List<Bogie>> groupedBogies = bogieList.stream()
-                .collect(Collectors.groupingBy(Bogie::getName));
+        // Step 2: Stream → map → reduce
+        int totalSeats = bogieList.stream()
+                .map(b -> b.getCapacity())   // extract capacity
+                .reduce(0, Integer::sum);    // aggregate sum
 
-        // Step 3: Display grouped result
-        System.out.println("Grouped Bogies by Type:\n");
+        // Step 3: Display result
+        System.out.println("Total Seating Capacity of Train: " + totalSeats);
 
-        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
-            System.out.println("Bogie Type: " + entry.getKey());
-
-            for (Bogie b : entry.getValue()) {
-                b.display();
-            }
-            System.out.println();
+        // Step 4: Show original list unchanged
+        System.out.println("\nOriginal Bogie List:");
+        for (Bogie b : bogieList) {
+            b.display();
         }
-
-        // Step 4: Verify original list unchanged
-        System.out.println("Original Bogie List Size: " + bogieList.size());
     }
 }
