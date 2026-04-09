@@ -1,63 +1,77 @@
-// UC15: Safe Cargo Assignment Using try-catch-finally
+// UC16: Sort Passenger Bogies by Capacity using Bubble Sort
 
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
+public class TrainConsistApp {
 
-class GoodsBogie {
-    private String shape;
-    private String cargo;
+    // Method to perform Bubble Sort
+    public static void bubbleSort(int[] capacities) {
+        int n = capacities.length;
 
-    public GoodsBogie(String shape) {
-        this.shape = shape;
-    }
+        // Outer loop for passes
+        for (int i = 0; i < n - 1; i++) {
 
-    public void assignCargo(String cargoType) {
-        try {
-            System.out.println("\nAttempting to assign cargo: " + cargoType + " to " + shape + " bogie");
+            // Inner loop for comparisons
+            for (int j = 0; j < n - i - 1; j++) {
 
-            // Validation: Unsafe combination
-            if (shape.equalsIgnoreCase("Rectangular") &&
-                    cargoType.equalsIgnoreCase("Petroleum")) {
-                throw new CargoSafetyException("Unsafe Cargo! Petroleum cannot be assigned to Rectangular bogie.");
+                // Compare adjacent elements
+                if (capacities[j] > capacities[j + 1]) {
+
+                    // Swap logic
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
             }
-
-            // Safe assignment
-            this.cargo = cargoType;
-            System.out.println("Cargo assigned successfully: " + cargoType);
-
-        } catch (CargoSafetyException e) {
-            // Handle exception
-            System.out.println("ERROR: " + e.getMessage());
-
-        } finally {
-            // Always executes
-            System.out.println("Assignment attempt completed for " + shape + " bogie.");
         }
     }
 
-    public String getCargo() {
-        return cargo;
+    // Method to display array
+    public static void display(int[] capacities) {
+        for (int cap : capacities) {
+            System.out.print(cap + " ");
+        }
+        System.out.println();
     }
-}
 
-public class TrainConsistApp {
     public static void main(String[] args) {
 
-        GoodsBogie rectangularBogie = new GoodsBogie("Rectangular");
-        GoodsBogie cylindricalBogie = new GoodsBogie("Cylindrical");
+        // Example passenger bogie capacities
+        int[] capacities = {72, 56, 24, 70, 60};
 
-        // Safe assignment
-        cylindricalBogie.assignCargo("Petroleum");
+        System.out.println("Original Capacities:");
+        display(capacities);
 
-        // Unsafe assignment (handled)
-        rectangularBogie.assignCargo("Petroleum");
+        // Sorting using Bubble Sort
+        bubbleSort(capacities);
 
-        // Program continues
-        rectangularBogie.assignCargo("Coal");
+        System.out.println("Sorted Capacities:");
+        display(capacities);
 
-        System.out.println("\nProgram continues safely after handling exceptions.");
+        // Additional test cases
+
+        // Already sorted
+        int[] sortedArray = {24, 56, 60, 70, 72};
+        bubbleSort(sortedArray);
+        System.out.println("Already Sorted Array:");
+        display(sortedArray);
+
+        // Duplicate values
+        int[] duplicateArray = {72, 56, 56, 24};
+        bubbleSort(duplicateArray);
+        System.out.println("Duplicate Values Sorted:");
+        display(duplicateArray);
+
+        // Single element
+        int[] singleElement = {50};
+        bubbleSort(singleElement);
+        System.out.println("Single Element Array:");
+        display(singleElement);
+
+        // All equal values
+        int[] equalValues = {40, 40, 40};
+        bubbleSort(equalValues);
+        System.out.println("All Equal Values:");
+        display(equalValues);
+
+        System.out.println("\nProgram continues successfully after sorting.");
     }
 }
