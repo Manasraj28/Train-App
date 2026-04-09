@@ -1,56 +1,70 @@
 import java.util.Arrays;
 
-// UC19: Binary Search for Bogie ID (Optimized Searching)
+// UC20: Exception Handling During Search Operations
 
 public class TrainConsistApp {
 
-    // Binary Search method
-    public static boolean binarySearch(String[] sortedBogieIds, String searchKey) {
+    // Binary Search with validation
+    public static boolean searchBogie(String[] bogieIds, String searchKey) {
+
+        // Defensive programming: fail-fast if no bogies exist
+        if (bogieIds == null || bogieIds.length == 0) {
+            throw new IllegalStateException("Cannot search: No bogies are present in the train.");
+        }
+
+        // Example using binary search (assume sorted)
+        Arrays.sort(bogieIds);
         int low = 0;
-        int high = sortedBogieIds.length - 1;
+        int high = bogieIds.length - 1;
 
         while (low <= high) {
             int mid = low + (high - low) / 2;
-            int cmp = searchKey.compareTo(sortedBogieIds[mid]);
-
+            int cmp = searchKey.compareTo(bogieIds[mid]);
             if (cmp == 0) {
                 return true; // Found
             } else if (cmp < 0) {
-                high = mid - 1; // Search left half
+                high = mid - 1; // Search left
             } else {
-                low = mid + 1; // Search right half
+                low = mid + 1; // Search right
             }
         }
+
         return false; // Not found
     }
 
     public static void main(String[] args) {
 
-        // Unsorted bogie IDs example (must be sorted before binary search)
-        String[] bogieIdsUnsorted = {"BG309", "BG101", "BG550", "BG205", "BG412"};
+        // Example bogie arrays
+        String[] emptyArray = {};
+        String[] bogieIds = {"BG101", "BG205", "BG309"};
 
-        // Sort first to satisfy binary search precondition
-        Arrays.sort(bogieIdsUnsorted);
+        String search1 = "BG101"; // exists
+        String search2 = "BG999"; // does not exist
 
-        System.out.println("Sorted Bogie IDs:");
-        System.out.println(Arrays.toString(bogieIdsUnsorted));
-
-        // Test cases
-        String[] testSearches = {"BG309", "BG999", "BG101", "BG550", "BG101"};
-
-        for (String key : testSearches) {
-            boolean found = binarySearch(bogieIdsUnsorted, key);
-            System.out.printf("Searching for %s: %s%n", key, found);
+        // Test 1: Exception on empty array
+        try {
+            System.out.println("Searching in empty array...");
+            searchBogie(emptyArray, search1);
+        } catch (IllegalStateException e) {
+            System.out.println("Exception caught: " + e.getMessage());
         }
 
-        // Single element array
+        // Test 2: Search allowed when data exists
+        try {
+            System.out.println("\nSearching in populated array...");
+            boolean found1 = searchBogie(bogieIds, search1);
+            boolean found2 = searchBogie(bogieIds, search2);
+            System.out.println("Search for " + search1 + ": " + found1);
+            System.out.println("Search for " + search2 + ": " + found2);
+        } catch (IllegalStateException e) {
+            System.out.println("Unexpected exception: " + e.getMessage());
+        }
+
+        // Test 3: Single element array
         String[] single = {"BG101"};
-        System.out.println("Single element search: " + binarySearch(single, "BG101"));
+        boolean foundSingle = searchBogie(single, "BG101");
+        System.out.println("\nSingle element search: " + foundSingle);
 
-        // Empty array
-        String[] empty = {};
-        System.out.println("Empty array search: " + binarySearch(empty, "BG101"));
-
-        System.out.println("\nProgram continues successfully after binary searching.");
+        System.out.println("\nProgram continues safely after search operations.");
     }
 }
